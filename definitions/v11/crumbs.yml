@@ -131,9 +131,7 @@ search:
     title:
       text: "{{ .Result._artist }} - {{ .Result._group }} ({{ .Result._year }}){{ .Result._rt }}{{ .Result._rem }} [{{ .Result._format }} {{ .Result._encoding }} / {{ .Result._media }}{{ .Result._log }}{{ .Result._cue }}]"
     details:
-      text: "torrents.php?torrentid={{ .Result._id }}"
-    download:
-      text: "ajax.php?action=download&id={{ .Result._id }}"
+      text: "torrents.php?id={{ .Result._groupid }}&torrentid={{ .Result._id }}"
     files:
       selector: fileCount
     date:
