@@ -160,4 +160,6 @@ search:
       text: "{{ if .Result._nodl }}0{{ else }}1{{ end }}"
     uploadvolumefactor:
       text: "{{ if eq .Result._neutral \"True\" }}0{{ else }}1{{ end }}"
+    download:
+      text: "ajax.php?action=download&id={{ .Result._id }}{{ if eq .Result._token \"True\" }}&usetoken=1{{ else }}{{ end }}"
 # JSON Gazelle (OPS)
