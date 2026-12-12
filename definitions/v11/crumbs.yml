@@ -51,7 +51,8 @@ search:
   inputs:
     action: browse
     searchstr: "{{ .Keywords }}"
-    artistname: "{{ .Query.Artist }}"
+    # like Orpheus/Redacted indexers: no artist filter for Various Artists
+    artistname: "{{ if eq .Query.Artist \"VA\" }}{{ else }}{{ .Query.Artist }}{{ end }}"
     groupname: "{{ .Query.Album }}"
     year: "{{ .Query.Year }}"
     order_by: time
