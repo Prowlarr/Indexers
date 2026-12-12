@@ -1,0 +1,176 @@
+---
+# API: https://github.com/OPSnet/Gazelle/blob/master/docs/07-API.md 
+id: crumbs
+name: Crumbs
+description: "Crumbs is a private music tracker (Gazelle, API)"
+language: en-US
+type: private
+encoding: UTF-8
+requestDelay: 2.2
+links:
+  - https://crumbs.wtf/
+
+caps:
+  categorymappings:
+    # torrent format = category (Gazelle's formats)
+    - {id: FLAC, cat: Audio/Lossless, desc: "FLAC"}
+    - {id: MP3, cat: Audio/MP3, desc: "MP3"}
+    - {id: AAC, cat: Audio/Other, desc: "AAC"}
+    - {id: AC3, cat: Audio/Other, desc: "AC3"}
+    - {id: DTS, cat: Audio/Other, desc: "DTS"}
+
+  modes:
+    search: [q]
+    music-search: [q, artist, album, year]
+
+settings:
+  - name: apikey
+    type: password
+    label: API Token
+  - name: info_key
+    type: info
+    label: About the API token
+    default: "Crumbs → Settings → Access settings: create an API token. Prowlarr sends it as Authorization header only."
+  - name: usetoken
+    type: select
+    label: Use Freeleech Tokens
+    default: never
+    options:
+      never: Never (do not use tokens)
+      preferred: Preferred (use token if possible)
+
+search:
+  headers:
+    Authorization: ["token {{ .Config.apikey }}"]
+
+  paths:
+    - path: ajax.php
+      response:
+        type: json
+
+  inputs:
+    action: browse
+    searchstr: "{{ .Keywords }}"
+    # like Orpheus/Redacted indexers: no artist filter for Various Artists
+    artistname: "{{ if eq .Query.Artist \"VA\" }}{{ else }}{{ .Query.Artist }}{{ end }}"
+    groupname: "{{ .Query.Album }}"
+    year: "{{ .Query.Year }}"
+    order_by: time
+    order_way: desc
+
+  rows:
+    selector: response.results
+    attribute: torrents
+    multiple: true
+
+  fields:
+    _id:
+      selector: torrentId
+    _groupid:
+      selector: ..groupId
+    _artist:
+      selector: ..artist
+      filters:
+        - name: htmldecode
+    _group:
+      selector: ..groupName
+      filters:
+        - name: htmldecode
+    _year:
+      selector: ..groupYear
+    _releasetype:
+      selector: ..releaseType
+      optional: true
+    _remtitle:
+      selector: remasterTitle
+      optional: true
+      filters:
+        - name: htmldecode
+        # prevent misparsed hyphens
+        - name: replace
+          args: ["-", " "]
+    _remyear:
+      selector: remasterYear
+      optional: true
+    _format:
+      selector: format
+    _encoding:
+      selector: encoding
+    _media:
+      selector: media
+    _haslog:
+      selector: hasLog
+    _logscore:
+      selector: logScore
+      optional: true
+    _hascue:
+      selector: hasCue
+    category:
+      selector: format
+    _rt0:
+      optional: true
+      text: "{{ if .Result._releasetype }} [{{ .Result._releasetype }}]{{ else }}{{ end }}"
+    _rt:
+      optional: true
+      text: "{{ if eq .Result._releasetype \"Unknown\" }}{{ else }}{{ .Result._rt0 }}{{ end }}"
+    _remy0:
+      optional: true
+      text: "{{ if .Result._remyear }} {{ .Result._remyear }}{{ else }}{{ end }}"
+    _remy:
+      optional: true
+      text: "{{ if eq .Result._remyear \"0\" }}{{ else }}{{ .Result._remy0 }}{{ end }}"
+    _rem:
+      optional: true
+      text: "{{ if .Result._remtitle }} [{{ .Result._remtitle }}{{ .Result._remy }}]{{ else }}{{ end }}"
+    _log:
+      optional: true
+      text: "{{ if eq .Result._haslog \"True\" }} / Log ({{ .Result._logscore }}%){{ else }}{{ end }}"
+    _cue:
+      optional: true
+      text: "{{ if eq .Result._hascue \"True\" }} / Cue{{ else }}{{ end }}"
+    # copied from prowlarr's built-in orpheus indexer, comes out like this:
+    # Artist - Album (Year) [Type] [Edition] [FLAC Lossless / CD / Log (100%) / Cue]
+    title:
+      text: "{{ .Result._artist }} - {{ .Result._group }} ({{ .Result._year }}){{ .Result._rt }}{{ .Result._rem }} [{{ .Result._format }} {{ .Result._encoding }} / {{ .Result._media }}{{ .Result._log }}{{ .Result._cue }}]"
+    details:
+      text: "torrents.php?id={{ .Result._groupid }}&torrentid={{ .Result._id }}"
+    files:
+      selector: fileCount
+    date:
+      selector: time
+      filters:
+        - name: dateparse
+          args: "yyyy-MM-dd HH:mm:ss"
+    size:
+      selector: size
+    grabs:
+      selector: snatches
+    seeders:
+      selector: seeders
+    leechers:
+      selector: leechers
+    _free:
+      selector: isFreeleech
+    _neutral:
+      selector: isNeutralLeech
+    _personal:
+      selector: isPersonalFreeleech
+    _nodl:
+      optional: true
+      text: "{{ if eq .Result._free \"True\" }}0{{ else }}{{ end }}{{ if eq .Result._neutral \"True\" }}0{{ else }}{{ end }}{{ if eq .Result._personal \"True\" }}0{{ else }}{{ end }}"
+    _canusetoken:
+      selector: canUseToken
+      optional: true
+    _token0:
+      optional: true
+      text: "{{ if eq .Config.usetoken \"preferred\" }}{{ .Result._canusetoken }}{{ else }}{{ end }}"
+    _token:
+      optional: true
+      text: "{{ if .Result._nodl }}{{ else }}{{ .Result._token0 }}{{ end }}"
+    downloadvolumefactor:
+      text: "{{ if .Result._nodl }}0{{ else }}1{{ end }}"
+    uploadvolumefactor:
+      text: "{{ if eq .Result._neutral \"True\" }}0{{ else }}1{{ end }}"
+    download:
+      text: "ajax.php?action=download&id={{ .Result._id }}{{ if eq .Result._token \"True\" }}&usetoken=1{{ else }}{{ end }}"
+# JSON Gazelle (OPS)
