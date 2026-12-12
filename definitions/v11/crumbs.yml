@@ -66,6 +66,8 @@ search:
   fields:
     _id:
       selector: torrentId
+    _groupid:
+      selector: ..groupId
     _artist:
       selector: ..artist
       filters:
