@@ -156,6 +156,15 @@ search:
     _nodl:
       optional: true
       text: "{{ if eq .Result._free \"True\" }}0{{ else }}{{ end }}{{ if eq .Result._neutral \"True\" }}0{{ else }}{{ end }}{{ if eq .Result._personal \"True\" }}0{{ else }}{{ end }}"
+    _canusetoken:
+      selector: canUseToken
+      optional: true
+    _token0:
+      optional: true
+      text: "{{ if eq .Config.usetoken \"preferred\" }}{{ .Result._canusetoken }}{{ else }}{{ end }}"
+    _token:
+      optional: true
+      text: "{{ if .Result._nodl }}{{ else }}{{ .Result._token0 }}{{ end }}"
     downloadvolumefactor:
       text: "{{ if .Result._nodl }}0{{ else }}1{{ end }}"
     uploadvolumefactor:
