@@ -1,7 +1,7 @@
 ---
 id: retromoviesclub-api
-name: RetroMoviesClub (API)
-description: "RetroMoviesClub (RMC) is a Private Torrent Tracker for Classic Movies"
+name: Retro Movies Club (API)
+description: "Retro Movies Club (RMC) is a Private Torrent Tracker for pre-2000 films"
 language: en-US
 type: private
 encoding: UTF-8
@@ -10,7 +10,7 @@ links:
 
 caps:
   categorymappings:
-    - {id: 1, cat: Movies, desc: "Movies"}
+    - {id: 1, cat: Movies, desc: "Movie"}
 
   modes:
     search: [q]
@@ -23,7 +23,7 @@ settings:
   - name: info_key
     type: info
     label: About your API key
-    default: "Find or Generate a new API Token by accessing your <a href=\"https://retro-movies.club/\" target=\"_blank\">RetroMoviesClub</a> account <i>My Settings</i> page and clicking on the <b>API Key</b> tab."
+    default: "Find or Generate a new API Token by accessing your <a href=\"https://retro-movies.club/\" target=\"_blank\">Retro Movies Club</a> account <i>My Settings</i> page and clicking on the <b>API Key</b> tab."
   - name: freeleech
     type: checkbox
     label: Search freeleech only
@@ -48,14 +48,11 @@ settings:
     options:
       desc: desc
       asc: asc
-  - name: info_activity
-    type: info
-    label: Account Inactivity
-    default: "Accounts that are inactive for extended periods may be shelved or pruned."
 
 login:
   path: api/torrents
   method: get
+  inputs: {} # TODO: remove in v10
   error:
     - selector: a[href*="/login"]
       message:
@@ -74,6 +71,7 @@ search:
     Authorization: ["Bearer {{ .Config.apikey }}"]
 
   inputs:
+  # if we have an id based search, add Season and Episode as query in name for UNIT3D < v6.  Else pass S/E Params for UNIT3D >= v6
     $raw: "{{ range .Categories }}&categories[]={{.}}{{end}}"
     name: "{{ .Keywords }}"
     imdbId: "{{ .Query.IMDBIDShort }}"
@@ -175,10 +173,4 @@ search:
         True: 2 # double
     uploadvolumefactor:
       text: "{{ if .Result._featured }}2{{ else }}{{ .Result.uploadvolumefactor_double_upload }}{{ end }}"
-# global MR is 0.4 but torrents must be seeded for 48 hours
-#    minimumratio:
-#      text: 0.4
-    minimumseedtime:
-      # 48 hours (as seconds = 2 x 24 x 60 x 60)
-      text: 172800
-# json UNIT3D 9.2.0
+# json UNIT3D 9.2.0 (retro-movies.club)
