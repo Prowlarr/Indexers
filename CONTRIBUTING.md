@@ -101,28 +101,23 @@ python3 scripts/validate.py --find-best-version file.yml
 ## Validation Process
 
 The validation script automatically detects directory structure and validates accordingly:
-- **Prowlarr structure**: Uses versioned directories (currently `v11/` and `v12/`) with individual schemas
+- **Prowlarr structure**: Uses versioned directories (currently `v12/`) with individual schemas
 - **Jackett structure**: Uses flat directory with root `schema.json`
 
 ### Schema Versions
 
 Each Cardigann version has its own schema in `definitions/v{VERSION}/schema.json`. Current active versions are:
 
-- **v12** - includes:
+- **v12** - Active version with all indexer definitions (589+ indexers) including:
   - Adds `base64decode` and `base64encode` to FilterBlock
 
-- **v11** - Active version with all indexer definitions (522+ indexers) including:
-  - Predefined setting type: `info_category_8000`
-  - Optional `selectorinputs` and `getselectorinputs` for login section
-  - Extended language support and enhanced SelectorBlock validation
-
 > [!WARNING]
-> **v10** - DEPRECATED as of 2025-08-24
-> - All indexers migrated to v11
+> **v11** - DEPRECATED as of 2026-12-25
+> - All indexers migrated to v12
 > - Schema remains for historical reference only
 
 > [!NOTE]
-> For historical version information and deprecated schemas (v1-v9), see the main [README.md](README.md).
+> For historical version information and deprecated schemas (v1-v11), see the main [README.md](README.md).
 
 ### Validation Requirements
 
@@ -195,7 +190,6 @@ YAML parsing can introduce type conversions that don't occur in JSON:
 
 # Test specific directory (current versions)
 python3 scripts/validate.py definitions/v12
-python3 scripts/validate.py definitions/v11
 
 # Test external projects (like Jackett)
 python3 scripts/validate.py ../jackett/src/Jackett.Common/Definitions
@@ -361,15 +355,15 @@ git push origin feature/new-indexer
 ### Adding New Fields
 
 When adding fields to schemas:
-1. Update the appropriate `definitions/v{VERSION}/schema.json` (currently v11 and v12)
+1. Update the appropriate `definitions/v{VERSION}/schema.json` (currently v12)
 2. Test against existing indexer definitions
 3. Consider backward compatibility
 
 ### Version Management
 
 - New breaking changes require a new schema version (v13+)
-- Current active version (v11 and v12) should remain stable
-- Deprecated versions (v1-v10) are frozen and no longer updated
+- Current active version (v12) should remain stable
+- Deprecated versions (v1-v11) are frozen and no longer updated
 - Test schema changes against the full definition set
 
 ## Troubleshooting
