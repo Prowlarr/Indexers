@@ -13,6 +13,8 @@ caps:
     - {id: 1, cat: Books/EBook, desc: "E-books"}
     - {id: 2, cat: Audio/Audiobook, desc: "Audiobooks"}
     - {id: 3, cat: Books/Comics, desc: "Comics & Graphic Novels"}
+    - {id: 4, cat: Books/Technical, desc: "Scientific Articles"}
+    - {id: 5, cat: Books/Mags, desc: "Magazines"}
 
   modes:
     search: [q]
@@ -146,7 +148,7 @@ search:
         50%: 0.5
         75%: 0.25
         100%: 0 # freeleech
-        "*": 0 # catch errors
+        "*": 1 # catch errors
     downloadvolumefactor:
       text: "{{ if .Result._featured }}0{{ else }}{{ .Result.downloadvolumefactor_freeleech }}{{ end }}"
     uploadvolumefactor_double_upload:
