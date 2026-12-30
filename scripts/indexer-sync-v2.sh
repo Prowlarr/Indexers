@@ -94,8 +94,8 @@ GIT_DIFF_CMD="git diff --cached --name-only"
 # Load schema versions from VERSIONS file
 load_versions() {
     MIN_SCHEMA=11
-    MAX_SCHEMA=12
-    CURRENT_SCHEMA=11
+    MAX_SCHEMA=13
+    CURRENT_SCHEMA=12
 
     if [ -f "VERSIONS" ]; then
         # shellcheck disable=SC2034
