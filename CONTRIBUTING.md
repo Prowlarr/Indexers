@@ -101,12 +101,15 @@ python3 scripts/validate.py --find-best-version file.yml
 ## Validation Process
 
 The validation script automatically detects directory structure and validates accordingly:
-- **Prowlarr structure**: Uses versioned directories (currently `v11/` and `v12/`) with individual schemas
+- **Prowlarr structure**: Uses versioned directories (currently `v11/`, `v12/`, `v13`) with individual schemas
 - **Jackett structure**: Uses flat directory with root `schema.json`
 
 ### Schema Versions
 
 Each Cardigann version has its own schema in `definitions/v{VERSION}/schema.json`. Current active versions are:
+
+- **v13** - includes:
+  - Adds `peers` selector to fields    
 
 - **v12** - includes:
   - Adds `base64decode` and `base64encode` to FilterBlock
@@ -194,6 +197,7 @@ YAML parsing can introduce type conversions that don't occur in JSON:
 ./scripts/validate-python.sh
 
 # Test specific directory (current versions)
+python3 scripts/validate.py definitions/v13
 python3 scripts/validate.py definitions/v12
 python3 scripts/validate.py definitions/v11
 
@@ -361,14 +365,14 @@ git push origin feature/new-indexer
 ### Adding New Fields
 
 When adding fields to schemas:
-1. Update the appropriate `definitions/v{VERSION}/schema.json` (currently v11 and v12)
+1. Update the appropriate `definitions/v{VERSION}/schema.json` (currently v11 - v13)
 2. Test against existing indexer definitions
 3. Consider backward compatibility
 
 ### Version Management
 
-- New breaking changes require a new schema version (v13+)
-- Current active version (v11 and v12) should remain stable
+- New breaking changes require a new schema version (v14+)
+- Current active version (v11 - v13) should remain stable
 - Deprecated versions (v1-v10) are frozen and no longer updated
 - Test schema changes against the full definition set
 

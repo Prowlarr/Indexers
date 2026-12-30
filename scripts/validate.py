@@ -23,9 +23,9 @@ def load_version_config():
     """Load version configuration from VERSIONS file."""
     versions = {
         'MIN_VERSION': 11,
-        'MAX_VERSION': 12,
-        'CURRENT_VERSION': 11,
-        'NEXT_VERSION': 13
+        'MAX_VERSION': 13,
+        'CURRENT_VERSION': 12,
+        'NEXT_VERSION': 14
     }
 
     try:

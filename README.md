@@ -70,7 +70,7 @@ python scripts/validate.py --find-best-version "file.yml"
 ```
 
 The validation script supports:
-- **Flexible directory structures**: Works with Prowlarr's versioned directories (`v11/` and `v12`) and Jackett's flat structure with root `schema.json`
+- **Flexible directory structures**: Works with Prowlarr's versioned directories (`v11/`, `v12`, `v13`) and Jackett's flat structure with root `schema.json`
 - **All errors by default**: Shows all validation issues at once instead of stopping at the first error
 - **Concise error messages**: Clean output showing only validation type, schema path, and invalid values
 - **Auto-detection**: Automatically detects directory structure and uses appropriate validation method
@@ -78,10 +78,14 @@ The validation script supports:
 ## Active Versions
 
 > [!NOTE]
-> The repository currently supports indexer definition schemas from v1 through v12. The latest available versions are:
+> The repository currently supports indexer definition schemas from v1 through v13. The latest available versions are:
 
-- **v12 Indexers**
-  - Prowlarr Cardigann v11 includes changes such as:
+- **v13 Indexers**
+  - Prowlarr Cardigann v13 includes changes such as:
+    - Adds `peers` selector to fields
+
+- **v12 Indexers** - [Dev 2.6.6.5717](https://github.com/Prowlarr/Prowlarr/releases/tag/v2.6.6.5717) - **ACTIVE**
+  - Prowlarr Cardigann v12 includes changes such as:
     - Adds `base64decode` and `base64encode` to FilterBlock
 
 - **V11 Indexers** - [Dev 1.20.0.4590](https://github.com/Prowlarr/Prowlarr/releases/tag/v1.20.0.4590) - **ACTIVE**
