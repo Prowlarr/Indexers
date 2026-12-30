@@ -1,0 +1,207 @@
+---
+id: racingforme
+name: RacingForMe
+description: "Racing For Me (RFM) is a Private Torrent Tracker for RACING"
+language: en-US
+type: private
+encoding: UTF-8
+requestDelay: 2
+links:
+  - https://www.racingfor.me/
+
+caps:
+  categorymappings:
+    # from  https://api.racingfor.me/public/torznab?t=caps&apikey=YOUR-API-KEY
+    - {id: 5000, cat: TV/Sport, desc: "TV"}
+    - {id: 5060, cat: TV/Sport, desc: "TV/Sport"}
+    - {id: 112000, cat: TV/Sport, desc: "American open-wheelers"}
+    - {id: 112030, cat: TV/Sport, desc: "CART"}
+    - {id: 112010, cat: TV/Sport, desc: "CCWS"}
+    - {id: 112050, cat: TV/Sport, desc: "Indy Lights"}
+    - {id: 112040, cat: TV/Sport, desc: "Indycar Series"}
+    - {id: 112020, cat: TV/Sport, desc: "IRL"}
+    - {id: 112060, cat: TV/Sport, desc: "Other"}
+    - {id: 106000, cat: TV/Sport, desc: "Formula 1 (2026)"}
+    - {id: 106010, cat: TV/Sport, desc: "Free practices"}
+    - {id: 106040, cat: TV/Sport, desc: "Highlights"}
+    - {id: 106050, cat: TV/Sport, desc: "Onboards"}
+    - {id: 106060, cat: TV/Sport, desc: "Other"}
+    - {id: 106020, cat: TV/Sport, desc: "Qualifications"}
+    - {id: 106030, cat: TV/Sport, desc: "Races"}
+    - {id: 101000, cat: TV/Sport, desc: "Formula 1 (Archive)"}
+    - {id: 101020, cat: TV/Sport, desc: "1950-1980"}
+    - {id: 101030, cat: TV/Sport, desc: "1981-1990"}
+    - {id: 101040, cat: TV/Sport, desc: "1991-2000"}
+    - {id: 101050, cat: TV/Sport, desc: "2001-2010"}
+    - {id: 101060, cat: TV/Sport, desc: "2011-2020"}
+    - {id: 101080, cat: TV/Sport, desc: "2021-2025"}
+    - {id: 101010, cat: TV/Sport, desc: "Full Seasons"}
+    - {id: 105000, cat: TV/Sport, desc: "Formula 1 (Miscellaneous)"}
+    - {id: 105010, cat: TV/Sport, desc: "Documentaries"}
+    - {id: 105020, cat: TV/Sport, desc: "Driver/team specials"}
+    - {id: 105030, cat: TV/Sport, desc: "Event specials"}
+    - {id: 105040, cat: TV/Sport, desc: "Other"}
+    - {id: 118000, cat: TV/Sport, desc: "Miscellaneous"}
+    - {id: 118010, cat: TV/Sport, desc: "Documentaries"}
+    - {id: 118030, cat: TV/Sport, desc: "DVD covers"}
+    - {id: 118040, cat: TV/Sport, desc: "E-books"}
+    - {id: 118050, cat: TV/Sport, desc: "Other"}
+    - {id: 119052, cat: TV/Sport, desc: "Photographs"}
+    - {id: 118020, cat: TV/Sport, desc: "TV shows"}
+    - {id: 108000, cat: TV/Sport, desc: "MotoGP"}
+    - {id: 108010, cat: TV/Sport, desc: "125cc"}
+    - {id: 108020, cat: TV/Sport, desc: "250cc"}
+    - {id: 108040, cat: TV/Sport, desc: "Moto2"}
+    - {id: 108030, cat: TV/Sport, desc: "Moto3"}
+    - {id: 108060, cat: TV/Sport, desc: "MotoE"}
+    - {id: 108050, cat: TV/Sport, desc: "MotoGP"}
+    - {id: 109000, cat: TV/Sport, desc: "Motorbikes"}
+    - {id: 109010, cat: TV/Sport, desc: "AMA"}
+    - {id: 109050, cat: TV/Sport, desc: "British Superbikes"}
+    - {id: 109070, cat: TV/Sport, desc: "MotoAmerica"}
+    - {id: 109060, cat: TV/Sport, desc: "Other"}
+    - {id: 109040, cat: TV/Sport, desc: "World Superbikes"}
+    - {id: 109020, cat: TV/Sport, desc: "World Supersport"}
+    - {id: 109030, cat: TV/Sport, desc: "World Superstock"}
+    - {id: 119051, cat: TV/Sport, desc: "World Women's Circuit Racing Championship"}
+    - {id: 114000, cat: TV/Sport, desc: "NASCAR / Stockcars"}
+    - {id: 114040, cat: TV/Sport, desc: "ARCA"}
+    - {id: 114010, cat: TV/Sport, desc: "Cup Series"}
+    - {id: 114020, cat: TV/Sport, desc: "O'Reilly Series"}
+    - {id: 114050, cat: TV/Sport, desc: "Other"}
+    - {id: 114030, cat: TV/Sport, desc: "Truck Series"}
+    - {id: 119000, cat: TV/Sport, desc: "Other series"}
+    - {id: 119010, cat: TV/Sport, desc: "Drag racing"}
+    - {id: 119040, cat: TV/Sport, desc: "Drifting"}
+    - {id: 119030, cat: TV/Sport, desc: "Off-road"}
+    - {id: 119050, cat: TV/Sport, desc: "Other"}
+    - {id: 119020, cat: TV/Sport, desc: "Truck racing"}
+    - {id: 113000, cat: TV/Sport, desc: "Rally"}
+    - {id: 113030, cat: TV/Sport, desc: "BRC"}
+    - {id: 113050, cat: TV/Sport, desc: "Enduro-rally"}
+    - {id: 113020, cat: TV/Sport, desc: "ERC"}
+    - {id: 113040, cat: TV/Sport, desc: "National series"}
+    - {id: 113070, cat: TV/Sport, desc: "Other"}
+    - {id: 113060, cat: TV/Sport, desc: "Rally cross"}
+    - {id: 113010, cat: TV/Sport, desc: "WRC"}
+    - {id: 116000, cat: TV/Sport, desc: "Single seaters"}
+    - {id: 116060, cat: TV/Sport, desc: "British F3"}
+    - {id: 119053, cat: TV/Sport, desc: "F3000"}
+    - {id: 116010, cat: TV/Sport, desc: "Formula 2"}
+    - {id: 116020, cat: TV/Sport, desc: "Formula 3"}
+    - {id: 116070, cat: TV/Sport, desc: "Formula E"}
+    - {id: 119054, cat: TV/Sport, desc: "GP2"}
+    - {id: 119055, cat: TV/Sport, desc: "GP2 Asia"}
+    - {id: 116030, cat: TV/Sport, desc: "GP3"}
+    - {id: 116080, cat: TV/Sport, desc: "Other"}
+    - {id: 116040, cat: TV/Sport, desc: "WSBR 2.0"}
+    - {id: 116050, cat: TV/Sport, desc: "WSBR 3.5"}
+    - {id: 111000, cat: TV/Sport, desc: "Sports cars"}
+    - {id: 111050, cat: TV/Sport, desc: "American Le Mans Series"}
+    - {id: 111070, cat: TV/Sport, desc: "BES"}
+    - {id: 111010, cat: TV/Sport, desc: "BSS"}
+    - {id: 111100, cat: TV/Sport, desc: "GT World Challenge Europe"}
+    - {id: 111040, cat: TV/Sport, desc: "IMSA"}
+    - {id: 111090, cat: TV/Sport, desc: "IMSA Pilot Challenge"}
+    - {id: 111020, cat: TV/Sport, desc: "Le Mans 24H"}
+    - {id: 111060, cat: TV/Sport, desc: "Other"}
+    - {id: 111080, cat: TV/Sport, desc: "Super GT"}
+    - {id: 111030, cat: TV/Sport, desc: "World Endurance Championship"}
+    - {id: 110000, cat: TV/Sport, desc: "Touring cars"}
+    - {id: 110040, cat: TV/Sport, desc: "BTCC"}
+    - {id: 110020, cat: TV/Sport, desc: "DTM"}
+    - {id: 110060, cat: TV/Sport, desc: "Other"}
+    - {id: 110050, cat: TV/Sport, desc: "Porsche Supercup"}
+    - {id: 110030, cat: TV/Sport, desc: "Supercars Championship"}
+    - {id: 110080, cat: TV/Sport, desc: "TCR"}
+    - {id: 110010, cat: TV/Sport, desc: "WTCC"}
+
+  modes:
+    search: [q]
+    tv-search: [q, season, ep]
+
+settings:
+  - name: apikey
+    type: text
+    label: API Key
+  - name: info_key
+    type: info
+    label: About your API Key
+    default: "Find your API key on your <a href=\"https://www.racingfor.me/user/profile#security\" target=\"_blank\">RFM Profile Security</a> page."
+  - name: apiurl
+    label: API URL
+    type: text
+    default: api.racingfor.me
+
+login:
+  # does not support headers: X-API-KEY:
+  # returns "401 Unauthorized, check your credentials" if apikey is invalid
+  path: "https://{{ .Config.apiurl }}/public/torznab"
+  method: get
+  inputs:
+    t: caps
+    apikey: "{{ .Config.apikey }}"
+
+search:
+  paths:
+    - path: "https://{{ .Config.apiurl }}/public/torznab"
+      response:
+        type: xml
+
+  inputs:
+    apikey: "{{ .Config.apikey }}"
+    t: search
+    q: "{{ .Keywords }}"
+    cat: "{{ join .Categories \",\" }}"
+    limit: 100
+
+  rows:
+    selector: rss > channel > item
+
+  fields:
+    category:
+      selector: "[name=category]"
+      attribute: value
+    title:
+      selector: title
+    details:
+      selector: guid
+    download:
+      selector: enclosure
+      attribute: url
+    infohash:
+      selector: "[name=infohash]"
+      attribute: value
+    date:
+      # Wed, 18 Nov 2026 14:50:29 +0000
+      selector: pubDate
+      filters:
+        - name: dateparse
+          args: "ddd, dd MMM yyyy HH:mm:ss zzz"
+    size:
+      selector: "[name=size]"
+      attribute: value
+    grabs:
+      selector: "[name=grabs]"
+      attribute: value
+      optional: true
+      default: 0
+    seeders:
+      selector: "[name=seeders]"
+      attribute: value
+      optional: true
+      default: 0
+    peers:
+      selector: "[name=peers]"
+      attribute: value
+      optional: true
+      default: 0
+    downloadvolumefactor:
+      selector: "[name=downloadvolumefactor]"
+      attribute: value
+    uploadvolumefactor:
+      selector: "[name=uploadvolumefactor]"
+      attribute: value
+    minimumratio:
+      text: 0.5
+# torznab xml
